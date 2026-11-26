@@ -1,0 +1,1472 @@
+[
+  {
+    "scene": "C-01",
+    "title": "两点确定的斜率",
+    "kind": "公式",
+    "condition": "直线经过 A(x₁,y₁)、B(x₂,y₂)，且 x₁≠x₂。",
+    "claim": "k=\\frac{y_2-y_1}{x_2-x_1}",
+    "steps": [
+      {
+        "title": "作水平线与竖直线",
+        "reason": "从 A 水平移到 C(x₂,y₁)，再竖直移到 B。两个方向的改变量都带符号，向左或向下为负。",
+        "math": "\\Delta x=x_2-x_1,\\quad\\Delta y=y_2-y_1"
+      },
+      {
+        "title": "比较不同大小的直角三角形",
+        "reason": "在同一条非水平斜线上换取两点，所作直角三角形有相同的锐角，所以相似，对应直角边之比相等。两点对调时两个差同时变号，比值仍相同。",
+        "math": "\\frac{\\Delta y}{\\Delta x}=\\frac{-\\Delta y}{-\\Delta x}"
+      },
+      {
+        "title": "写出单位水平位移的变化量",
+        "reason": "将纵向变化量除以横向变化量就得到斜率。水平线的纵向变化为零；竖直线的横向变化为零，无法作此除法。",
+        "math": "k=\\frac{\\Delta y}{\\Delta x}"
+      }
+    ],
+    "model": "slope"
+  },
+  {
+    "scene": "C-01",
+    "title": "平面基本事实：两点确定一条直线",
+    "kind": "公理",
+    "condition": "在欧氏平面内给出两个不同的点 A、B。",
+    "claim": "A\\ne B\\ \\Longrightarrow\\ \\exists!\\,l:\\ A,B\\in l",
+    "steps": [
+      {
+        "title": "辨认两个点",
+        "reason": "如果两个符号代表同一点，能绕这个点转动直尺，得到许多条直线。因此“不同”是使用基本事实所需的条件。",
+        "math": "A\\ne B"
+      },
+      {
+        "title": "读出“确定”的两层含义",
+        "reason": "过 A、B 能作一条直线，这是存在性；任何经过这两个点的直线必与它重合，这是唯一性。这一基本事实作为推理起点。",
+        "math": "A,B\\in l,\\ A,B\\in m\\Rightarrow l=m"
+      },
+      {
+        "title": "应用到两直线的交点",
+        "reason": "若两条不同的直线有两个不同公共点，按唯一性它们应当重合，与假设矛盾。因此两条不同直线至多有一个公共点。",
+        "math": "l\\ne m\\Rightarrow |l\\cap m|\\le1"
+      }
+    ]
+  },
+  {
+    "scene": "C-02",
+    "title": "一元二次方程的求根公式",
+    "kind": "公式",
+    "condition": "实系数 a、b、c，a≠0，讨论实数根。",
+    "claim": "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+    "steps": [
+      {
+        "title": "配成完全平方",
+        "reason": "把方程两边乘 4a，再将常数项移到右边。两边同时加 b²，左边恰好是完全平方。",
+        "math": "(2ax+b)^2=b^2-4ac"
+      },
+      {
+        "title": "判断能否开平方",
+        "reason": "记右边为 Δ。实数的平方非负，故 Δ<0 时无实根；Δ≥0 时，平方等于 Δ 的实数为正、负两个平方根（Δ=0 时重合）。",
+        "math": "2ax+b=\\pm\\sqrt{\\Delta},\\quad\\Delta=b^2-4ac\\ge0"
+      },
+      {
+        "title": "解出未知数",
+        "reason": "两边减 b 再除以非零的 2a。以上等式变形均可逆，所以所得根满足原方程。",
+        "math": "x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}"
+      }
+    ]
+  },
+  {
+    "scene": "C-02",
+    "title": "基本不等式与取等条件",
+    "kind": "定理",
+    "condition": "a、b 是非负实数。",
+    "claim": "\\frac{a+b}{2}\\ge\\sqrt{ab}",
+    "steps": [
+      {
+        "title": "构造一个非负量",
+        "reason": "取两个数的非负平方根，任意实数之差的平方都大于或等于零。",
+        "math": "(\\sqrt a-\\sqrt b)^2\\ge0"
+      },
+      {
+        "title": "展开并移项",
+        "reason": "按完全平方公式展开。把中间项移到等号另一边，再将两边同除以 2。",
+        "math": "a-2\\sqrt{ab}+b\\ge0\\ \\Longrightarrow\\ \\frac{a+b}{2}\\ge\\sqrt{ab}"
+      },
+      {
+        "title": "检查等号",
+        "reason": "第一步是整个推导中唯一引入不等号的地方。平方为零当且仅当两个平方根相等，而非负数开方是一一对应的。",
+        "math": "(\\sqrt a-\\sqrt b)^2=0\\iff a=b"
+      }
+    ]
+  },
+  {
+    "scene": "C-02",
+    "title": "韦达定理",
+    "kind": "定理",
+    "condition": "a≠0；一元二次方程有两个实根 x₁、x₂，重根计两次。",
+    "claim": "x_1+x_2=-b/a,\\qquad x_1x_2=c/a",
+    "steps": [
+      {
+        "title": "写成根因式",
+        "reason": "由因式定理，一个根对应一个一次因式；两个根相同则该因式出现两次。二次项系数为 a，所以根因式前的系数也为 a。",
+        "math": "ax^2+bx+c=a(x-x_1)(x-x_2)"
+      },
+      {
+        "title": "展开并按次数排列",
+        "reason": "交叉项都含一个 x，合并后是根的和乘以 −ax；常数项含两个负号。",
+        "math": "a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2"
+      },
+      {
+        "title": "逐项比较",
+        "reason": "同一多项式中相同次数的系数相等。比较一次项与常数项，各除以非零的 a。",
+        "math": "b=-a(x_1+x_2),\\qquad c=ax_1x_2"
+      }
+    ]
+  },
+  {
+    "scene": "C-02",
+    "title": "二次函数的顶点与对称轴",
+    "kind": "公式",
+    "condition": "f(x)=ax²+bx+c，a≠0。",
+    "claim": "x_{\\rm axis}=-\\frac{b}{2a},\\quad y_{\\rm vertex}=c-\\frac{b^2}{4a}",
+    "steps": [
+      {
+        "title": "提取二次项系数",
+        "reason": "把前两项的公因数 a 提出，再在括号内加上并减去一次项系数一半的平方，函数值因此不变。",
+        "math": "f(x)=a\\left[x^2+\\frac ba x+\\frac{b^2}{4a^2}-\\frac{b^2}{4a^2}\\right]+c"
+      },
+      {
+        "title": "写成顶点式",
+        "reason": "将前三项合成完全平方，余下常数合并。平方项在 x=−b/(2a) 时为零。",
+        "math": "f(x)=a\\left(x+\\frac b{2a}\\right)^2+c-\\frac{b^2}{4a}"
+      },
+      {
+        "title": "比较左右等距离点",
+        "reason": "设 h=−b/(2a)，h+t 和 h−t 的平方部分均为 t²，说明图像关于 x=h 对称。又因 t²≥0，a>0 时顶点取最小值，a<0 时取最大值。",
+        "math": "f(h+t)=f(h-t)=f(h)+at^2"
+      }
+    ]
+  },
+  {
+    "scene": "C-03",
+    "title": "反比例曲线的对称中心",
+    "kind": "定理",
+    "condition": "常数 k≠0；曲线上横坐标 x≠0。",
+    "claim": "P=(x,k/x)\\ \\Longrightarrow\\ -P=(-x,-k/x)",
+    "steps": [
+      {
+        "title": "取曲线上任意一点",
+        "reason": "原点中心对称把横、纵坐标同时变号。写出点 P 关于原点的像 Q。",
+        "math": "Q=(-x,-y),\\qquad xy=k"
+      },
+      {
+        "title": "检验对称点的位置",
+        "reason": "把 Q 的两个坐标代入曲线方程。两个负号相消，且新横坐标仍非零。",
+        "math": "(-x)(-y)=xy=k"
+      },
+      {
+        "title": "反向检验",
+        "reason": "把任意点连续作两次关于原点的对称，都会回到这个点，即每个曲线点都能由其对称点变换回来。因此原点是整条曲线的对称中心。",
+        "math": "P\\mapsto Q\\mapsto P"
+      }
+    ]
+  },
+  {
+    "scene": "C-04",
+    "title": "对数的乘积法则与换底公式",
+    "kind": "公式",
+    "condition": "a、b 均为正数且不等于 1；M、N 都为正数。",
+    "claim": "\\log_a(MN)=\\log_a M+\\log_a N,\\qquad \\log_a M=\\frac{\\log_b M}{\\log_b a}",
+    "steps": [
+      {
+        "title": "把对数译成指数",
+        "reason": "令 u、v 分别是以 a 为底时 M、N 的对数，按对数定义即可改写为幂。",
+        "math": "M=a^u,\\quad N=a^v"
+      },
+      {
+        "title": "利用同底数幂相乘",
+        "reason": "相乘后指数相加。同一正数以底 a 表示时指数唯一，因此乘积的对数就是 u+v。",
+        "math": "MN=a^{u+v}\\Rightarrow\\log_a(MN)=u+v"
+      },
+      {
+        "title": "改用另一个底表示",
+        "reason": "令 w 为 a 以 b 为底的对数，则 a=bʷ。将它代入 M=aᵘ，再用指数唯一性。",
+        "math": "M=(b^w)^u=b^{wu}\\Rightarrow\\log_b M=wu"
+      },
+      {
+        "title": "除以非零的因子",
+        "reason": "由于 a≠1，w 不为零。除以 w，并把 u、w 换回各自的对数。",
+        "math": "u=\\frac{\\log_b M}{\\log_b a}"
+      }
+    ]
+  },
+  {
+    "scene": "C-05",
+    "title": "正整数幂的导数",
+    "kind": "公式",
+    "condition": "n≥1 是整数，x 为实数，使用二项式定理。",
+    "claim": "(x^n)'=nx^{n-1}",
+    "steps": [
+      {
+        "title": "写出差商",
+        "reason": "让自变量由 x 变到 x+h。导数定义要求先对非零的 h 求平均变化率，再让 h 趋近零。",
+        "math": "\\frac{(x+h)^n-x^n}{h},\\quad h\\ne0"
+      },
+      {
+        "title": "拆出一次项",
+        "reason": "二项展开中零次项 xⁿ 与被减项抵消；恰选一次 h 有 n 种选法。其余各项至少含两个 h。",
+        "math": "(x+h)^n-x^n=nx^{n-1}h+\\sum_{j=2}^{n}\\binom nj x^{n-j}h^j"
+      },
+      {
+        "title": "约分再取极限",
+        "reason": "除以 h 后余下各项至少含一个 h，有限项分别趋于零。n=1 时和式为空，直接得到导数 1。",
+        "math": "\\lim_{h\\to0}\\frac{(x+h)^n-x^n}{h}=nx^{n-1}"
+      }
+    ]
+  },
+  {
+    "scene": "C-06",
+    "title": "两角和差的余弦与正弦",
+    "kind": "公式",
+    "condition": "α、β 为任意实角；使用单位圆坐标与向量数量积。",
+    "claim": "\\cos(\\alpha-\\beta)=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta",
+    "steps": [
+      {
+        "title": "写出单位向量",
+        "reason": "分别取终边角为 α、β 的单位向量。单位圆定义给出每个向量的两个分量。",
+        "math": "u=(\\cos\\alpha,\\sin\\alpha),\\quad v=(\\cos\\beta,\\sin\\beta)"
+      },
+      {
+        "title": "用两种方法计算数量积",
+        "reason": "按坐标相乘再相加得到右边；按几何定义，两向量模长均为 1，夹角的余弦等于角差的余弦。",
+        "math": "u\\cdot v=\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta=\\cos(\\alpha-\\beta)"
+      },
+      {
+        "title": "由角差得到角和",
+        "reason": "将 β 换成 −β，使用余弦的偶性与正弦的奇性。",
+        "math": "\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta"
+      },
+      {
+        "title": "用余角关系得到正弦",
+        "reason": "将角和的正弦写成其余角的余弦，再对 (π/2−α)−β 使用第一条公式。同样替换 β 为 −β 即得正弦差角公式。",
+        "math": "\\sin(\\alpha\\pm\\beta)=\\sin\\alpha\\cos\\beta\\pm\\cos\\alpha\\sin\\beta"
+      }
+    ]
+  },
+  {
+    "scene": "C-06",
+    "title": "正弦型函数的最小正周期",
+    "kind": "公式",
+    "condition": "y=A sin(ωx+φ)+b，A≠0、ω≠0。",
+    "claim": "T=\\frac{2\\pi}{|\\omega|}",
+    "steps": [
+      {
+        "title": "跟踪相位变化",
+        "reason": "横坐标增加 T 时，常量 φ 抵消，相位改变 ωT。",
+        "math": "(\\omega(x+T)+\\varphi)-(\\omega x+\\varphi)=\\omega T"
+      },
+      {
+        "title": "求所有能重复整幅图像的位移",
+        "reason": "因为 ω 非零，相位可以遍历所有实数。设位移为周期，分别令原相位为 0 和 π/2，得到相移的正弦为零、余弦为一。",
+        "math": "\\sin(\\omega T)=0,\\quad\\cos(\\omega T)=1\\Rightarrow\\omega T=2k\\pi"
+      },
+      {
+        "title": "取最小正值",
+        "reason": "这些相移都是整圈，代回后函数在每个 x 处重复。取绝对值最小的非零整圈即可；A 和 b 只改变纵坐标。",
+        "math": "T_{\\min}=\\frac{2\\pi}{|\\omega|}"
+      }
+    ]
+  },
+  {
+    "scene": "C-06",
+    "title": "倍角公式与降幂公式",
+    "kind": "公式",
+    "condition": "α 为任意实角，使用两角和公式和同角平方关系。",
+    "claim": "\\sin(2\\alpha)=2\\sin\\alpha\\cos\\alpha,\\quad \\cos(2\\alpha)=2\\cos^2\\alpha-1",
+    "steps": [
+      {
+        "title": "把两个角取成同一个角",
+        "reason": "在正弦和角公式中令第二个角也等于 α。两个乘积相同，合并成两倍。",
+        "math": "\\sin(\\alpha+\\alpha)=\\sin\\alpha\\cos\\alpha+\\cos\\alpha\\sin\\alpha"
+      },
+      {
+        "title": "整理余弦和角公式",
+        "reason": "同样替换余弦和角公式，得到余弦平方减正弦平方。用同角平方和为 1 分别消去正弦或余弦。",
+        "math": "\\cos(2\\alpha)=\\cos^2\\alpha-\\sin^2\\alpha=2\\cos^2\\alpha-1=1-2\\sin^2\\alpha"
+      },
+      {
+        "title": "反解两个平方",
+        "reason": "把二倍角的两种形式看作关于平方项的一次方程，分别移项并除以 2，即得降幂公式。",
+        "math": "\\cos^2\\alpha=\\frac{1+\\cos(2\\alpha)}2,\\quad\\sin^2\\alpha=\\frac{1-\\cos(2\\alpha)}2"
+      }
+    ]
+  },
+  {
+    "scene": "C-07",
+    "title": "平移与伸缩后的函数方程",
+    "kind": "公式",
+    "condition": "从 y=f(u) 的图像出发；s≠0、t≠0，平移量为 h、k。",
+    "claim": "y=t f\\!\\left(\\frac{x-h}{s}\\right)+k",
+    "steps": [
+      {
+        "title": "跟踪图像上的一点",
+        "reason": "先把横坐标乘 s、纵坐标乘 t，再整体平移 (h,k)，得到新点的坐标。",
+        "math": "(u,f(u))\\mapsto(su+h,\\;tf(u)+k)"
+      },
+      {
+        "title": "由新位置找旧横坐标",
+        "reason": "已知新点横坐标 x，要得到它原来的函数值，需要先撤销平移再撤销乘法。",
+        "math": "u=(x-h)/s"
+      },
+      {
+        "title": "消去旧变量",
+        "reason": "把求得的 u 代回新纵坐标；允许的 x 恰好使旧自变量在 f 的定义域中。因 s 非零，这一对应可逆。",
+        "math": "y=tf((x-h)/s)+k,\\quad (x-h)/s\\in D_f"
+      }
+    ]
+  },
+  {
+    "scene": "C-08",
+    "title": "二分法的误差界",
+    "kind": "定理",
+    "condition": "f 在 [a,b] 连续，f(a)f(b)<0；每次保留含异号端点的一半区间。",
+    "claim": "|x_n-\\xi|\\le\\frac{b-a}{2^{n+1}}",
+    "steps": [
+      {
+        "title": "确认初始区间有根",
+        "reason": "由连续函数的介值定理，端点函数值之间的零值必被取到。这里不要求根唯一。",
+        "math": "\\exists\\,\\xi\\in(a,b),\\quad f(\\xi)=0"
+      },
+      {
+        "title": "选择保留的一半",
+        "reason": "若中点就是零点，立即得到精确解。否则它与恰好一个端点异号，保留这一半，再次应用介值定理。",
+        "math": "m=(a+b)/2,\\quad f(a)f(m)<0\\ \\text{或}\\ f(m)f(b)<0"
+      },
+      {
+        "title": "计算区间长度",
+        "reason": "每保留一次区间长度就减半；从原区间出发连续完成 n 次，长度为原长除以 2ⁿ。",
+        "math": "b_n-a_n=(b-a)/2^n"
+      },
+      {
+        "title": "用新区间中点作近似",
+        "reason": "取当前区间内的一个根 ξ，中点到区间内任何点的距离都不超过半个区间长，因此得到上界。",
+        "math": "x_n=(a_n+b_n)/2,\\quad |x_n-\\xi|\\le(b_n-a_n)/2"
+      }
+    ]
+  },
+  {
+    "scene": "C-09",
+    "title": "导数符号与严格单调性",
+    "kind": "定理",
+    "condition": "f 在区间内可导，且处处 f′(x)>0；以拉格朗日中值定理为依据。",
+    "claim": "x_1<x_2\\ \\Longrightarrow\\ f(x_1)<f(x_2)",
+    "steps": [
+      {
+        "title": "任取两点",
+        "reason": "要证严格递增，需要对区间内任意一对有序点证明函数值也严格有序。可导保证连续，所以闭子区间满足中值定理的条件。",
+        "math": "x_1<x_2,\\quad [x_1,x_2]\\subset I"
+      },
+      {
+        "title": "把割线斜率化为导数",
+        "reason": "中值定理给出两点之间的某个 ξ，使割线斜率等于该处切线斜率。",
+        "math": "\\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\\xi),\\quad x_1<\\xi<x_2"
+      },
+      {
+        "title": "判断函数值之差",
+        "reason": "横坐标差为正，假设保证导数也为正，故其乘积为正；两点任意，结论对整个区间成立。若导数处处为负，同理得严格递减。",
+        "math": "f(x_2)-f(x_1)=(x_2-x_1)f'(\\xi)>0"
+      }
+    ]
+  },
+  {
+    "scene": "C-09",
+    "title": "乘积的求导法则",
+    "kind": "公式",
+    "condition": "f、g 在 x 处可导；使用可导必连续和极限运算法则。",
+    "claim": "(fg)'(x)=f'(x)g(x)+f(x)g'(x)",
+    "steps": [
+      {
+        "title": "构造中间项",
+        "reason": "把两个乘积的差拆开：先只改 g，再只改 f。加上又减去 f(x+h)g(x)，原差值不变。",
+        "math": "f(x+h)g(x+h)-f(x)g(x)=f(x+h)[g(x+h)-g(x)]+g(x)[f(x+h)-f(x)]"
+      },
+      {
+        "title": "形成两个差商",
+        "reason": "让 h≠0，将两项都除以 h。第一项含 g 的差商，第二项含 f 的差商。",
+        "math": "\\frac{\\Delta(fg)}h=f(x+h)\\frac{\\Delta g}h+g(x)\\frac{\\Delta f}h"
+      },
+      {
+        "title": "逐项取极限",
+        "reason": "可导性使两个差商的极限分别存在；又因 f 在 x 连续，第一项的系数趋于 f(x)。分别取极限得到法则。",
+        "math": "\\lim_{h\\to0}\\frac{\\Delta(fg)}h=f(x)g'(x)+g(x)f'(x)"
+      }
+    ]
+  },
+  {
+    "scene": "C-10",
+    "title": "同一函数的原函数只差常数",
+    "kind": "定理",
+    "condition": "F、G 在同一个开区间 I 上可导，且 F′=G′。",
+    "claim": "F(x)=G(x)+C,\\quad x\\in I",
+    "steps": [
+      {
+        "title": "消去公共导数",
+        "reason": "令 H 为两原函数之差，利用求导的线性性，它的导数在整个区间都为零。",
+        "math": "H=F-G,\\quad H'=F'-G'=0"
+      },
+      {
+        "title": "比较任意两处的函数值",
+        "reason": "任取区间内 u<v，对 H 在 [u,v] 上用中值定理。右侧的导数为零。",
+        "math": "H(v)-H(u)=(v-u)H'(\\xi)=0"
+      },
+      {
+        "title": "固定一个参考点",
+        "reason": "固定 u，无论另一个点在左边还是右边，两处的 H 值都相等。将这个共同的值记为 C。",
+        "math": "F(x)-G(x)=H(u)=C"
+      }
+    ]
+  },
+  {
+    "scene": "C-11",
+    "title": "从黎曼和求直线下的积分",
+    "kind": "公式",
+    "condition": "a>0，在 [0,a] 上积分 f(x)=x。",
+    "claim": "\\int_0^a x\\,dx=\\frac{a^2}{2}",
+    "steps": [
+      {
+        "title": "等分区间",
+        "reason": "切成 n 段，每段宽度相同。第 k 段的右端点高度就是 ka/n。",
+        "math": "\\Delta x=a/n,\\quad x_k=ka/n"
+      },
+      {
+        "title": "累加右端矩形面积",
+        "reason": "每个矩形高乘宽，再用前 n 个正整数的和。因为直线递增，这是外接矩形的面积和。",
+        "math": "U_n=\\sum_{k=1}^n\\frac{ka^2}{n^2}=\\frac{a^2(n+1)}{2n}"
+      },
+      {
+        "title": "从两侧夹住面积",
+        "reason": "左端点高度比右端点少 a/n，因此总面积差为 n 个边长 a/n 的小正方形面积。上下和趋向同一极限，即为定积分。",
+        "math": "U_n-L_n=\\frac{a^2}{n}\\to0,\\quad \\lim_{n\\to\\infty}U_n=\\frac{a^2}{2}"
+      }
+    ]
+  },
+  {
+    "scene": "C-12",
+    "title": "点到直线的距离",
+    "kind": "公式",
+    "condition": "直线 Ax+By+C=0，A、B 不同时为零；点 P(x₀,y₀)。",
+    "claim": "d=\\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}}",
+    "steps": [
+      {
+        "title": "写出法向量",
+        "reason": "直线上任意两点的坐标代入方程后相减，得到它们的位移与 (A,B) 的数量积为零。故 (A,B) 垂直于直线。",
+        "math": "A\\Delta x+B\\Delta y=0,\\qquad n=(A,B)"
+      },
+      {
+        "title": "取法向投影",
+        "reason": "任取直线上一点 Q。向量 QP 在单位法向量上的投影长度的绝对值，就是 P 到直线的垂直距离。",
+        "math": "d=\\frac{|\\overrightarrow{QP}\\cdot n|}{|n|}"
+      },
+      {
+        "title": "用直线方程消去参考点",
+        "reason": "展开数量积，利用 Q 满足 AxQ+ByQ=−C 消去它的坐标，再代入法向量长度。",
+        "math": "\\overrightarrow{QP}\\cdot n=A(x_0-x_Q)+B(y_0-y_Q)=Ax_0+By_0+C"
+      }
+    ]
+  },
+  {
+    "scene": "C-13",
+    "title": "圆的标准方程",
+    "kind": "公式",
+    "condition": "圆心 O(h,k)，半径 r>0，动点 P(x,y)。",
+    "claim": "(x-h)^2+(y-k)^2=r^2",
+    "steps": [
+      {
+        "title": "写出等距条件",
+        "reason": "圆由所有到固定点 O 的距离恰为 r 的点组成，因此判断 P 是否在圆上只需比较 OP 与 r。",
+        "math": "P\\in\\odot O\\iff OP=r"
+      },
+      {
+        "title": "分解横向和纵向距离",
+        "reason": "过 P、O 分别作坐标轴的平行线得到直角折线。两直角边长分别是坐标差的绝对值，用勾股定理合成。",
+        "math": "OP^2=(x-h)^2+(y-k)^2"
+      },
+      {
+        "title": "证明方程也足以判定",
+        "reason": "若点满足等式，取非负平方根即得 OP=r。反向也成立，所以等式描述了全圆。",
+        "math": "OP^2=r^2\\iff OP=r"
+      }
+    ],
+    "model": "circle"
+  },
+  {
+    "scene": "C-13",
+    "title": "圆在一点处的切线方程",
+    "kind": "公式",
+    "condition": "圆心为原点，半径 r>0；切点 T(u,v) 在圆上。",
+    "claim": "ux+vy=r^2",
+    "steps": [
+      {
+        "title": "确定半径方向",
+        "reason": "以 O 为圆心，半径 OT 的方向向量为 (u,v)。切线过 T 且与这条半径垂直。",
+        "math": "u^2+v^2=r^2"
+      },
+      {
+        "title": "把垂直写成数量积",
+        "reason": "取切线上任意点 P(x,y)，向量 TP 与 OT 正交。展开数量积并代入切点条件，即得候选方程。",
+        "math": "u(x-u)+v(y-v)=0\\Rightarrow ux+vy=r^2"
+      },
+      {
+        "title": "检验只有一个公共点",
+        "reason": "候选直线确实经过 T。其上任意 P 满足 OP²=OT²+TP²，只有 TP=0 时才有 OP=r；因此直线只在 T 处接触圆。",
+        "math": "OP^2=r^2+TP^2,\\quad OP=r\\iff P=T"
+      }
+    ]
+  },
+  {
+    "scene": "C-14",
+    "title": "椭圆的标准方程",
+    "kind": "公式",
+    "condition": "焦点 (−c,0)、(c,0)，0<c<a；点到两焦点距离之和为 2a。",
+    "claim": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1,\\qquad b^2=a^2-c^2",
+    "steps": [
+      {
+        "title": "把距离和写成根式",
+        "reason": "设到左、右焦点的距离为 r₁、r₂。由距离公式展开两距离平方并相减，y² 消去。",
+        "math": "r_1+r_2=2a,\\quad r_1^2-r_2^2=4cx"
+      },
+      {
+        "title": "由和与差分别求距离",
+        "reason": "用平方差公式，除以正数 2a 得到距离差，再与和联立。",
+        "math": "r_1-r_2=2cx/a,\\quad r_2=a-cx/a"
+      },
+      {
+        "title": "化成标准式",
+        "reason": "将 r₂ 平方等于到右焦点的距离平方。展开，两边相同的 −2cx 消去，移项并除以 a²−c²。",
+        "math": "(x-c)^2+y^2=(a-cx/a)^2\\Rightarrow \\frac{x^2}{a^2}+\\frac{y^2}{a^2-c^2}=1"
+      },
+      {
+        "title": "检验逆向",
+        "reason": "标准式给出 |x|≤a，因此 a±cx/a 均至少为 a−c>0。恢复平方根时两式取正，二者之和恰为 2a。",
+        "math": "r_1=a+cx/a,\\quad r_2=a-cx/a"
+      }
+    ]
+  },
+  {
+    "scene": "C-15",
+    "title": "双曲线的标准方程",
+    "kind": "公式",
+    "condition": "焦点 (−c,0)、(c,0)，0<a<c；两焦距之差的绝对值等于 2a。",
+    "claim": "\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1,\\qquad b^2=c^2-a^2",
+    "steps": [
+      {
+        "title": "先取右支",
+        "reason": "记到左、右焦点的距离为 r₁、r₂。右支上 r₁ 较大；两距离平方作差仍等于 4cx。",
+        "math": "r_1-r_2=2a,\\quad (r_1-r_2)(r_1+r_2)=4cx"
+      },
+      {
+        "title": "消去一个根式",
+        "reason": "用 2a 除上式得到距离和，再用和减差的一半求 r₂。",
+        "math": "r_1+r_2=2cx/a,\\qquad r_2=cx/a-a"
+      },
+      {
+        "title": "展开并整理",
+        "reason": "用坐标写 r₂ 的平方并代入。消去 −2cx，移项；由于 c²−a²>0，可除以这个正数。",
+        "math": "(x-c)^2+y^2=(cx/a-a)^2\\Rightarrow x^2/a^2-y^2/(c^2-a^2)=1"
+      },
+      {
+        "title": "还原两支",
+        "reason": "方程给出 |x|≥a。对 x≥a，cx/a−a≥c−a>0，故逆向开平方有效；将 x 换为 −x 交换两个焦距，得到左支。",
+        "math": "|r_1-r_2|=2a"
+      }
+    ]
+  },
+  {
+    "scene": "C-16",
+    "title": "由焦点和准线推出抛物线方程",
+    "kind": "公式",
+    "condition": "p>0，焦点 F(p/2,0)，准线 x=−p/2，顶点为原点。",
+    "claim": "y^2=2px",
+    "steps": [
+      {
+        "title": "把到直线的距离画出来",
+        "reason": "从动点 P(x,y) 向准线作垂线，垂足 H 的纵坐标与 P 相同。线段 PH 的长度就是横坐标之差的绝对值。",
+        "math": "H=(-p/2,y),\\quad PH=|x+p/2|"
+      },
+      {
+        "title": "把等距条件写成方程",
+        "reason": "到焦点的距离 PF 由勾股定理求出。按抛物线定义，PF 与 PH 相等。",
+        "math": "\\sqrt{(x-p/2)^2+y^2}=|x+p/2|"
+      },
+      {
+        "title": "消去平方根并验回",
+        "reason": "两边非负，平方是等价变形。展开横坐标的两个平方，x² 与 p²/4 抵消，留下 2px；逆向取非负平方根即可回到等距条件。",
+        "math": "y^2=(x+p/2)^2-(x-p/2)^2=2px"
+      }
+    ],
+    "model": "parabola"
+  },
+  {
+    "scene": "C-17",
+    "title": "圆锥曲线的弦长公式",
+    "kind": "公式",
+    "condition": "非竖直直线 y=kx+d 与圆锥曲线交于两个不同实点。代入曲线得到 Ax²+Bx+C=0，A≠0、Δ>0。",
+    "claim": "|P_1P_2|=\\sqrt{1+k^2}\\frac{\\sqrt{B^2-4AC}}{|A|}",
+    "steps": [
+      {
+        "title": "先联系两点的坐标差",
+        "reason": "两个交点都在这条直线上。纵坐标作差时截距 d 消去，所以纵坐标差是横坐标差的 k 倍。",
+        "math": "y_1-y_2=k(x_1-x_2)"
+      },
+      {
+        "title": "用两点距离公式",
+        "reason": "将纵坐标差代入勾股关系，开方时保留横坐标差的绝对值，避免点的次序影响长度。",
+        "math": "|P_1P_2|=\\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}=\\sqrt{1+k^2}\\,|x_1-x_2|"
+      },
+      {
+        "title": "用韦达定理消去两个根",
+        "reason": "根差的平方等于根和的平方减四倍根积。把根和 −B/A 与根积 C/A 代入。",
+        "math": "(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=\\frac{B^2-4AC}{A^2}"
+      },
+      {
+        "title": "取非负平方根",
+        "reason": "把根差的大小代回第二步。若直线竖直，改用两纵坐标之差，无需引入斜率。",
+        "math": "|x_1-x_2|=\\sqrt{\\Delta}/|A|"
+      }
+    ]
+  },
+  {
+    "scene": "C-18",
+    "title": "到两定点等距的轨迹",
+    "kind": "定理",
+    "condition": "A、B 是不同的点；以中点 O 为原点、AB 为横轴，A(−a,0)、B(a,0)，a>0。",
+    "claim": "PA=PB\\iff x=0",
+    "steps": [
+      {
+        "title": "把几何条件写成代数条件",
+        "reason": "到两定点等距，等价于距离的平方相同。设 P(x,y)，按两点距离公式写等式。",
+        "math": "(x+a)^2+y^2=(x-a)^2+y^2"
+      },
+      {
+        "title": "求出必要条件",
+        "reason": "约去 y²，展开并相减，留下 4ax。A、B 不重合保证 a≠0，所以等距点都在纵轴上。",
+        "math": "4ax=0\\Rightarrow x=0"
+      },
+      {
+        "title": "证明充分性",
+        "reason": "任取纵轴上的点 (0,y)，代回两个距离平方均为 a²+y²。因此纵轴上的所有点都满足条件；纵轴正是 AB 的垂直平分线。",
+        "math": "PA^2=PB^2=a^2+y^2"
+      }
+    ],
+    "model": "bisector"
+  },
+  {
+    "scene": "C-19",
+    "title": "线性目标函数的顶点最值",
+    "kind": "定理",
+    "condition": "可行域为非空、有界、含边界的凸多边形；目标函数 L(x,y)=ux+vy。",
+    "claim": "\\min_i L(V_i)\\le L(P)\\le\\max_i L(V_i)",
+    "steps": [
+      {
+        "title": "把内部点联系到边界",
+        "reason": "若 P 在内部，过 P 作直线与边界交于 A、B。P 分割线段 AB，故 P 的坐标是 A、B 坐标的加权平均。",
+        "math": "P=(1-t)A+tB,\\qquad 0\\le t\\le1"
+      },
+      {
+        "title": "沿线段比较函数值",
+        "reason": "线性函数对横纵坐标各乘常数再相加，因此它保持上述加权平均。平均值总在两端函数值之间。",
+        "math": "L(P)=(1-t)L(A)+tL(B)"
+      },
+      {
+        "title": "沿边再比较一次",
+        "reason": "每个边界点又位于相邻两个顶点之间，同理其函数值介于这两个顶点的值之间。顶点本身可行，故最大和最小值都能在顶点取得。",
+        "math": "L_{\\max}=\\max_i L(V_i),\\quad L_{\\min}=\\min_i L(V_i)"
+      }
+    ]
+  },
+  {
+    "scene": "C-19",
+    "title": "集合的德摩根律",
+    "kind": "定理",
+    "condition": "固定全集 U，A、B 是 U 的子集，补集均相对于 U。",
+    "claim": "(A\\cup B)^{\\mathrm c}=A^{\\mathrm c}\\cap B^{\\mathrm c}",
+    "steps": [
+      {
+        "title": "任取元素并展开补集",
+        "reason": "对 U 中任意 x，属于左边就是不属于 A 与 B 的并集。",
+        "math": "x\\in(A\\cup B)^{\\mathrm c}\\iff x\\notin A\\cup B"
+      },
+      {
+        "title": "否定“至少一个成立”",
+        "reason": "要使“x 属于 A 或属于 B”为假，必须同时不属于 A、不属于 B。这两个条件也足以保证不属于并集。",
+        "math": "x\\notin A\\cup B\\iff x\\notin A\\ \\land\\ x\\notin B"
+      },
+      {
+        "title": "用交集定义收束",
+        "reason": "上一步等价于 x 同时属于两个补集。双方对任意元素的归属判断相同，故两集合相等。",
+        "math": "x\\in A^{\\mathrm c}\\ \\land\\ x\\in B^{\\mathrm c}\\iff x\\in A^{\\mathrm c}\\cap B^{\\mathrm c}"
+      }
+    ]
+  },
+  {
+    "scene": "C-20",
+    "title": "等差数列的通项与前 n 项和",
+    "kind": "公式",
+    "condition": "首项 a₁，公差 d，n 为正整数。",
+    "claim": "a_n=a_1+(n-1)d,\\qquad S_n=\\frac{n(a_1+a_n)}2",
+    "steps": [
+      {
+        "title": "数相邻项的间隔",
+        "reason": "从第 1 项走到第 n 项共有 n−1 个间隔，每次加 d。于是第 k 项同样可用首项与 k−1 个公差表示。",
+        "math": "a_k=a_1+(k-1)d"
+      },
+      {
+        "title": "倒序写同一个和",
+        "reason": "把 n 个加数的顺序倒过来，总和不变。正序的第 k 项与倒序的第 k 项配对。",
+        "math": "S_n=\\sum_{k=1}^n a_k=\\sum_{k=1}^n a_{n+1-k}"
+      },
+      {
+        "title": "计算每一对",
+        "reason": "两项中的公差次数分别为 k−1 与 n−k，合计总是 n−1。因此每对和都等于首尾项之和。",
+        "math": "a_k+a_{n+1-k}=2a_1+(n-1)d=a_1+a_n"
+      },
+      {
+        "title": "数对数并除以二",
+        "reason": "把两排相加形成 n 对，总和其实是两份 Sₙ。即使 n 是奇数，中间项也一排取一次，仍算作一对。",
+        "math": "2S_n=n(a_1+a_n)"
+      }
+    ]
+  },
+  {
+    "scene": "C-20",
+    "title": "等比数列的错位相减求和",
+    "kind": "公式",
+    "condition": "aₖ=a₁qᵏ⁻¹，n 为正整数；按 q 是否等于 1 分别处理。",
+    "claim": "S_n=\\begin{cases}a_1(1-q^n)/(1-q),&q\\ne1\\\\na_1,&q=1\\end{cases}",
+    "steps": [
+      {
+        "title": "写出有限和",
+        "reason": "从首项起，每向后移一项就多乘一个 q。第 n 项含 n−1 个 q。",
+        "math": "S_n=a_1+a_1q+\\cdots+a_1q^{n-1}"
+      },
+      {
+        "title": "整体乘公比再相减",
+        "reason": "乘 q 后每一项向后移动一位。原和减去新和，中间相同的项抵消，保留首项与新和的末项。",
+        "math": "S_n-qS_n=a_1-a_1q^n"
+      },
+      {
+        "title": "检查除数",
+        "reason": "q≠1 时可提取 1−q 并除去。q=1 时所有项都等于首项，直接数 n 项，避免除以零。",
+        "math": "(1-q)S_n=a_1(1-q^n)"
+      }
+    ]
+  },
+  {
+    "scene": "C-20",
+    "title": "排列数与组合数",
+    "kind": "公式",
+    "condition": "从 n 个不同元素中取 k 个，n、k 为整数，0≤k≤n，规定 0!=1。",
+    "claim": "A_n^k=\\frac{n!}{(n-k)!},\\qquad \\binom nk=\\frac{n!}{k!(n-k)!}",
+    "steps": [
+      {
+        "title": "先按顺序选取",
+        "reason": "第一个位置有 n 种选择，第二个剩 n−1 种，直到第 k 个有 n−k+1 种。由分步乘法原理，将各步选择数相乘。",
+        "math": "A_n^k=n(n-1)\\cdots(n-k+1)"
+      },
+      {
+        "title": "改写连乘积",
+        "reason": "把 n! 展开到 n−k+1，余下部分恰好是 (n−k)!，约去即得排列数公式。",
+        "math": "n!=A_n^k(n-k)!"
+      },
+      {
+        "title": "消除顺序的重复",
+        "reason": "每一组确定的 k 个元素都可排成 k! 个不同的有序结果，且这些结果只来自这一组。分组计数后除以 k!；取零个元素时只有空选法。",
+        "math": "A_n^k=\\binom nk k!,\\qquad\\binom n0=1"
+      }
+    ]
+  },
+  {
+    "scene": "C-20",
+    "title": "二项式定理",
+    "kind": "定理",
+    "condition": "n 是非负整数，a、b 为实数。",
+    "claim": "(a+b)^n=\\sum_{k=0}^n\\binom nk a^{n-k}b^k",
+    "steps": [
+      {
+        "title": "把幂写成连乘",
+        "reason": "对 n≥1，将 n 个相同的括号分别编号。用分配律展开时，每一项从每个括号中恰取一个因子。",
+        "math": "(a+b)^n=\\underbrace{(a+b)\\cdots(a+b)}_{n}"
+      },
+      {
+        "title": "确定项的次数",
+        "reason": "若从 k 个括号取 b，其余 n−k 个必取 a。这一选择产生的单项式为 a 的 n−k 次方乘以 b 的 k 次方。",
+        "math": "a^{n-k}b^k"
+      },
+      {
+        "title": "计算系数",
+        "reason": "产生该形式的选择与 n 个位置中选 k 个位置一一对应。因此系数恰为组合数。把 k 从 0 到 n 的组全部相加；n=0 时两边按常数项取 1。",
+        "math": "[a^{n-k}b^k]\\,(a+b)^n=\\binom nk"
+      }
+    ]
+  },
+  {
+    "scene": "C-20",
+    "title": "数学归纳法的递推原理",
+    "kind": "公理",
+    "condition": "讨论从给定整数 n₀ 开始的整数命题 P(n)。取归纳原理为自然数推理的基本原则。",
+    "claim": "P(n_0),\\quad\\forall k\\ge n_0\\, [P(k)\\Rightarrow P(k+1)]\\quad\\Longrightarrow\\quad\\forall n\\ge n_0\\,P(n)",
+    "steps": [
+      {
+        "title": "分别核对两个前提",
+        "reason": "起点保证推理链有第一环，递推条件保证每个已有结论都能到下一环。归纳原理允许由这两个条件对整个整数范围下结论。",
+        "math": "P(n_0)\\Rightarrow P(n_0+1)\\Rightarrow P(n_0+2)\\Rightarrow\\cdots"
+      },
+      {
+        "title": "应用示例：验证起点",
+        "reason": "要证前 n 个正奇数之和为 n²，取 n₀=1。第一个正奇数就是 1，恰好等于 1²。",
+        "math": "P(1):\\quad 1=1^2"
+      },
+      {
+        "title": "应用示例：完成递推",
+        "reason": "假设前 k 项和为 k²，第 k+1 个正奇数为 2k+1。加上它恰好配成 (k+1)²，于是递推成立。引用归纳原理，结论对所有正整数成立。",
+        "math": "\\sum_{i=1}^{k+1}(2i-1)=k^2+(2k+1)=(k+1)^2"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "均匀取点的几何概率",
+    "kind": "公式",
+    "condition": "在有正面积的矩形内均匀取一点，事件区域边界由有限条线段组成。",
+    "claim": "P(E)=\\frac{S_E}{S_{\\rm total}}",
+    "steps": [
+      {
+        "title": "作等面积划分",
+        "reason": "把矩形等分成 N 个小格。均匀取点使各格概率相同，分割线上取点的概率为零，由总概率为 1 得每格概率。",
+        "math": "P(\\text{单格})=1/N"
+      },
+      {
+        "title": "从内外两侧估计",
+        "reason": "记完全在事件区域内的格子有 m 个，覆盖该区域的格子有 M 个。概率的单调性与互斥可加性给出上下界。",
+        "math": "m/N\\le P(E)\\le M/N"
+      },
+      {
+        "title": "让格子越来越细",
+        "reason": "对有限条线段，沾到边界的格子都落在宽度随格子直径趋零的窄带内，合计面积趋零。内外两组面积之比因而都趋于事件面积占比。",
+        "math": "\\frac{mS_{\\rm cell}}{S_{\\rm total}}\\to\\frac{S_E}{S_{\\rm total}},\\qquad\\frac{M-m}{N}\\to0"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "概率的可加性与对立事件",
+    "kind": "公理",
+    "condition": "采用概率公理体系。概率非负，全样本空间的概率为 1；两两互斥事件的可列并满足可加性。",
+    "claim": "P\\!\\left(\\bigcup_i A_i\\right)=\\sum_iP(A_i)\\quad(A_i\\cap A_j=\\varnothing,\\ i\\ne j)",
+    "steps": [
+      {
+        "title": "从可列可加性得到有限可加性",
+        "reason": "这些公理给出推理起点。取空集构成的无穷事件列，由可列可加性，若空集概率为正，右侧将发散，故它只能为零。把有限列用空集补足，即得有限可加性。",
+        "math": "A\\cap B=\\varnothing\\ \\Longrightarrow\\ P(A\\cup B)=P(A)+P(B)"
+      },
+      {
+        "title": "检验全空间与空集的分解",
+        "reason": "空集与整个样本空间互斥，二者的并仍是整个样本空间。从相等的两边减去 1。",
+        "math": "1=P(\\Omega\\cup\\varnothing)=1+P(\\varnothing)\\Rightarrow P(\\varnothing)=0"
+      },
+      {
+        "title": "推出对立事件公式",
+        "reason": "事件及其补集互斥，而且恰好覆盖全样本空间。应用可加性再移项，得到可用于计算的结论。",
+        "math": "1=P(A)+P(A^{\\mathrm c})\\Rightarrow P(A^{\\mathrm c})=1-P(A)"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "有交集时的概率加法公式",
+    "kind": "公式",
+    "condition": "A、B 是同一试验中的两个事件。",
+    "claim": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+    "steps": [
+      {
+        "title": "将 B 分成互斥部分",
+        "reason": "B 中的结果或者也属于 A，或者不属于 A。这两部分互斥，可用概率可加性。",
+        "math": "P(B)=P(A\\cap B)+P(B\\setminus A)"
+      },
+      {
+        "title": "把并集写成互斥并",
+        "reason": "先取 A 的全部结果，再加入 B 中尚未计算的结果，恰好得到并集。",
+        "math": "P(A\\cup B)=P(A)+P(B\\setminus A)"
+      },
+      {
+        "title": "代入并化简",
+        "reason": "从第一式解出只属于 B 的部分，代入第二式。减去的交集正对应原来会被计算两次的结果。",
+        "math": "P(B\\setminus A)=P(B)-P(A\\cap B)"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "条件概率与乘法公式",
+    "kind": "公式",
+    "condition": "有限等可能样本空间；P(A)>0。",
+    "claim": "P(B\\mid A)=\\frac{P(A\\cap B)}{P(A)},\\qquad P(A\\cap B)=P(A)P(B\\mid A)",
+    "steps": [
+      {
+        "title": "缩小样本空间",
+        "reason": "已知 A 发生后，只保留属于 A 的基本结果。它们原来等可能，在这个条件下仍等可能。",
+        "math": "N_{\\rm A}=|A|"
+      },
+      {
+        "title": "数同时满足的结果",
+        "reason": "其中还满足 B 的基本结果就是 A∩B 中的元素，故条件概率为有利个数除以可选个数。",
+        "math": "P(B\\mid A)=\\frac{|A\\cap B|}{|A|}"
+      },
+      {
+        "title": "改写为原空间的概率",
+        "reason": "分子分母同除以原空间基本结果总数，即得概率之比。再乘以非零的 P(A) 即得乘法公式。",
+        "math": "\\frac{|A\\cap B|/|\\Omega|}{|A|/|\\Omega|}=\\frac{P(A\\cap B)}{P(A)}"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "方差的平方均值公式",
+    "kind": "公式",
+    "condition": "数据 x₁,…,xₙ，n≥1；按高中教材的方差定义，分母取 n。",
+    "claim": "s^2=\\frac1n\\sum_{i=1}^n x_i^2-\\bar x^2",
+    "steps": [
+      {
+        "title": "从离均差的平方出发",
+        "reason": "先求算术平均数，再将每一项与均值之差平方，以消除正负抵消。",
+        "math": "\\bar x=\\frac1n\\sum x_i,\\quad s^2=\\frac1n\\sum(x_i-\\bar x)^2"
+      },
+      {
+        "title": "展开并拆开三个和",
+        "reason": "平均数对所有下标相同，所以它可以提出求和号；最后的常数重复了 n 次。",
+        "math": "ns^2=\\sum x_i^2-2\\bar x\\sum x_i+n\\bar x^2"
+      },
+      {
+        "title": "代回均值的定义",
+        "reason": "所有观测值之和等于 n 倍均值，将其代入中间项，与末项合并，再除以 n。",
+        "math": "ns^2=\\sum x_i^2-n\\bar x^2"
+      }
+    ]
+  },
+  {
+    "scene": "C-21",
+    "title": "二项分布的概率公式",
+    "kind": "公式",
+    "condition": "独立重复 n 次试验，每次成功概率均为 p，0<p<1；X 是成功次数。",
+    "claim": "P(X=k)=\\binom nk p^k(1-p)^{n-k},\\quad 0\\le k\\le n",
+    "steps": [
+      {
+        "title": "先固定成功的位置",
+        "reason": "指定某 k 次成功、其余失败。由试验相互独立，整串结果的概率是各次概率的乘积。",
+        "math": "P(\\text{指定方案})=p^k(1-p)^{n-k}"
+      },
+      {
+        "title": "数可行的排列方式",
+        "reason": "从 n 个位置任选 k 个标为成功，即得到一串结果。同一串的成功位置唯一，所以总共有组合数种。",
+        "math": "N=\\binom nk"
+      },
+      {
+        "title": "对互斥结果求和",
+        "reason": "两种不同的位置方案必在某次试验上一成一败，故互斥。恰好成功 k 次是这些事件的并，等概率相加即得公式。",
+        "math": "P(X=k)=N\\,p^k(1-p)^{n-k}"
+      }
+    ]
+  },
+  {
+    "scene": "C-22",
+    "title": "余弦定理",
+    "kind": "定理",
+    "condition": "三角形中，角 A 的邻边长为 b、c，对边长为 a，0<A<π。",
+    "claim": "a^2=b^2+c^2-2bc\\cos A",
+    "steps": [
+      {
+        "title": "建立与一边对齐的坐标系",
+        "reason": "让 A 为原点，B 在横轴正半轴，AB=c。以 AC=b 和方向角 A 写出 C 的坐标；钝角时其横坐标自然为负。",
+        "math": "A=(0,0),\\quad B=(c,0),\\quad C=(b\\cos A,b\\sin A)"
+      },
+      {
+        "title": "分解对边的位移",
+        "reason": "从 B 到 C 的横向改变量是两个横坐标之差，纵向改变量是 C 的高度。用两点距离公式计算 BC 的平方。",
+        "math": "a^2=(b\\cos A-c)^2+(b\\sin A)^2"
+      },
+      {
+        "title": "合并平方项",
+        "reason": "展开第一个平方，中间项保留负号。取出 b² 后利用同角平方和为 1，得到结论。",
+        "math": "a^2=b^2(\\cos^2 A+\\sin^2 A)+c^2-2bc\\cos A"
+      }
+    ],
+    "model": "cosine"
+  },
+  {
+    "scene": "C-22",
+    "title": "正弦定理",
+    "kind": "定理",
+    "condition": "非退化三角形面积为 S，a、b、c 分别对 A、B、C。",
+    "claim": "\\frac a{\\sin A}=\\frac b{\\sin B}=\\frac c{\\sin C}",
+    "steps": [
+      {
+        "title": "由垂线求面积",
+        "reason": "以 AB=c 为底，从 C 作高。高为 b sin A；若垂足落在底边延长线上，用补角的正弦与原角相等。",
+        "math": "2S=bc\\sin A"
+      },
+      {
+        "title": "轮换底边",
+        "reason": "同一三角形改以另两边为底，面积保持相同。把三种写法并列。",
+        "math": "bc\\sin A=ca\\sin B=ab\\sin C"
+      },
+      {
+        "title": "除以三边乘积再取倒数",
+        "reason": "三边和三个内角的正弦都是正数。先除以 abc 得正弦与对边之比相等，再分别取倒数。",
+        "math": "\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}"
+      }
+    ]
+  },
+  {
+    "scene": "C-22",
+    "title": "复数的模与乘积",
+    "kind": "定理",
+    "condition": "z=a+bi、w=c+di，a、b、c、d 为实数，i²=−1。",
+    "claim": "|zw|=|z|\\,|w|",
+    "steps": [
+      {
+        "title": "写出积的两个分量",
+        "reason": "按分配律展开复数乘法，使用 i²=−1，把实部与虚部分开。",
+        "math": "zw=(ac-bd)+(ad+bc)i"
+      },
+      {
+        "title": "求模长平方",
+        "reason": "复数模的平方等于实部平方加虚部平方。展开两个平方，交叉项 −2abcd 与 +2abcd 抵消。",
+        "math": "|zw|^2=(ac-bd)^2+(ad+bc)^2"
+      },
+      {
+        "title": "提公因式并开方",
+        "reason": "把剩余四项按 a²、b² 分组，得到两个模长平方的乘积。模长总是非负，取非负平方根即可。",
+        "math": "|zw|^2=(a^2+b^2)(c^2+d^2)=|z|^2|w|^2"
+      }
+    ]
+  },
+  {
+    "scene": "C-23",
+    "title": "空间两点距离公式",
+    "kind": "公式",
+    "condition": "在空间直角坐标系中给定 A(x₁,y₁,z₁)、B(x₂,y₂,z₂)。",
+    "claim": "AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}",
+    "steps": [
+      {
+        "title": "投影到水平面",
+        "reason": "把 B 沿竖直方向投影到经过 A 的水平面上，得到 H。AH 只有横向与纵向两个坐标差。",
+        "math": "H=(x_2,y_2,z_1),\\quad AH^2=(x_2-x_1)^2+(y_2-y_1)^2"
+      },
+      {
+        "title": "补上高度差",
+        "reason": "BH 方向垂直于该水平面，因此也垂直于面内的 AH，长度为两高度之差的绝对值。",
+        "math": "BH=|z_2-z_1|,\\qquad BH\\perp AH"
+      },
+      {
+        "title": "再用一次勾股定理",
+        "reason": "AB 是直角三角形 AHB 的斜边。把底面距离与高度差的平方相加，最后取非负平方根。",
+        "math": "AB^2=AH^2+BH^2"
+      }
+    ],
+    "model": "distance3"
+  },
+  {
+    "scene": "C-24",
+    "title": "棱锥体积为什么要除以三",
+    "kind": "公式",
+    "condition": "棱锥底面积为 S，高 h>0。使用同高截面积相等则体积相等的祖暅原理。",
+    "claim": "V=\\frac13 Sh",
+    "steps": [
+      {
+        "title": "分解一个三棱柱",
+        "reason": "设 ABC 与 A′B′C′ 是同一三棱柱的两底。从 A 到上底作锥，再沿对角面分割余下部分，得到三个内部不重叠的四面体。",
+        "math": "T_1=ABCC',\\quad T_2=ABB'C',\\quad T_3=AA'B'C'"
+      },
+      {
+        "title": "比较前两个四面体",
+        "reason": "它们共顶点 A。底面 BCC′ 与 BB′C′ 由侧面平行四边形的一条对角线分出，面积相等，且在同一平面，高也相同。等底面积等高的锥体，在距顶点同一比例处截面面积均为底面积乘比例平方，故由祖暅原理等体积。",
+        "math": "V_1=V_2"
+      },
+      {
+        "title": "比较后两个四面体",
+        "reason": "改看共顶点 C′。底面 ABB′ 与 AA′B′ 平分另一个侧面，同样等底面积等高，故后两个体积相等。三者加起来是棱柱体积。",
+        "math": "V_1=V_2=V_3=\\frac13 S_{ABC}h"
+      },
+      {
+        "title": "推广到任意多边形底面",
+        "reason": "任一三棱锥都可补成以它为第一块的三棱柱。一般棱锥的底可剖分为三角形，各小锥共顶点、共高，求和即得总式。",
+        "math": "\\sum_i\\tfrac13 S_i h=\\tfrac13 Sh"
+      }
+    ],
+    "model": "prism"
+  },
+  {
+    "scene": "C-25",
+    "title": "圆锥体积与平行截面",
+    "kind": "公式",
+    "condition": "直圆锥底半径 R、高 h>0，截面垂直于轴；用祖暅原理和棱锥体积公式。",
+    "claim": "V=\\frac13\\pi R^2 h",
+    "steps": [
+      {
+        "title": "取与底面平行的截面",
+        "reason": "设截面到顶点沿轴的距离为 z。过轴的平面截出两个相似的直角三角形，对应半径与高度成正比。",
+        "math": "r/R=z/h,\\quad 0\\le z\\le h"
+      },
+      {
+        "title": "比较各高度的截面积",
+        "reason": "圆的面积与半径平方成正比，所以截面积等于底面积乘高度比例的平方。",
+        "math": "S(z)=\\pi R^2(z/h)^2"
+      },
+      {
+        "title": "与已知体积的棱锥对照",
+        "reason": "另取底面积等于 πR²、高也是 h 的正四棱锥。相似截面使它在每一高度的截面积也等于 S(z)。由祖暅原理两者等体积，代入棱锥公式。",
+        "math": "V_{\\rm cone}=V_{\\rm pyramid}=\\tfrac13\\pi R^2h"
+      }
+    ],
+    "model": "cone"
+  },
+  {
+    "scene": "C-25",
+    "title": "圆台的体积",
+    "kind": "公式",
+    "condition": "平行于底的平面截直圆锥，留下圆台；底半径 R>r>0，高 h。",
+    "claim": "V=\\frac{\\pi h}{3}(R^2+Rr+r^2)",
+    "steps": [
+      {
+        "title": "补出小圆锥",
+        "reason": "沿母线延长至顶点，令补出的小圆锥高为 x。截取轴面，相似三角形给出半径比和高度比。",
+        "math": "\\frac{x}{x+h}=\\frac rR\\Rightarrow x=\\frac{rh}{R-r}"
+      },
+      {
+        "title": "用大锥减小锥",
+        "reason": "大锥高 x+h、半径 R，小锥高 x、半径 r。分别写体积再作差。",
+        "math": "V=\\frac{\\pi}{3}\\bigl[R^2(x+h)-r^2x\\bigr]"
+      },
+      {
+        "title": "约去半径差",
+        "reason": "代入小锥高度，大锥高度等于 Rh/(R−r)。用立方差分解约去非零的 R−r。",
+        "math": "V=\\frac{\\pi h}{3}\\frac{R^3-r^3}{R-r}=\\frac{\\pi h}{3}(R^2+Rr+r^2)"
+      }
+    ]
+  },
+  {
+    "scene": "C-26",
+    "title": "长方体的外接球半径",
+    "kind": "公式",
+    "condition": "长方体三条棱长分别为 a、b、c，均为正数。",
+    "claim": "R=\\tfrac12\\sqrt{a^2+b^2+c^2}",
+    "steps": [
+      {
+        "title": "确定球心的位置",
+        "reason": "取长方体中心 O 为坐标原点，坐标轴平行于三条棱。每个顶点的坐标由三个半棱长选择正负号组成。",
+        "math": "P=(\\pm a/2,\\ \\pm b/2,\\ \\pm c/2)"
+      },
+      {
+        "title": "逐个比较顶点距离",
+        "reason": "各坐标平方时符号消失，因此八个顶点到 O 的距离完全相同。以 O 为中心、该距离为半径的球确实通过全部顶点。",
+        "math": "OP^2=(a/2)^2+(b/2)^2+(c/2)^2"
+      },
+      {
+        "title": "取正根并解释直径",
+        "reason": "两个相对顶点的连线经过 O，长度是半径两倍。这既给出外接球半径，也说明为什么可取体对角线的一半。",
+        "math": "R=OP=\\frac{\\sqrt{a^2+b^2+c^2}}2"
+      }
+    ],
+    "model": "sphere"
+  },
+  {
+    "scene": "C-26",
+    "title": "球的体积公式",
+    "kind": "公式",
+    "condition": "半径 R>0；使用祖暅原理、圆柱体积和圆锥体积。",
+    "claim": "V=\\frac43\\pi R^3",
+    "steps": [
+      {
+        "title": "截取半球",
+        "reason": "把上半球的底面放在 z=0 的平面。距底 z 处的圆截面半径 ρ 与 z、R 构成直角三角形。",
+        "math": "\\rho^2=R^2-z^2,\\quad S(z)=\\pi(R^2-z^2)"
+      },
+      {
+        "title": "构造能相减的立体",
+        "reason": "取半径 R、高 R 的圆柱，从中挖去一个顶点在底心、底面在柱顶的圆锥。因高等于底半径，相似三角形给出距底 z 处的小锥截面半径正是 z。",
+        "math": "S_{\\rm ring}(z)=\\pi R^2-\\pi z^2=S(z)"
+      },
+      {
+        "title": "由等截面积比较体积",
+        "reason": "从 z=0 到 R，每一高度两立体的截面积相等，高也相等。按祖暅原理半球体积等于圆柱减圆锥，整球是两倍。",
+        "math": "V=2\\left(\\pi R^3-\\tfrac13\\pi R^3\\right)=\\tfrac43\\pi R^3"
+      }
+    ],
+    "model": "hemisphere"
+  },
+  {
+    "scene": "C-27",
+    "title": "基本事实：不共线三点确定平面",
+    "kind": "公理",
+    "condition": "欧氏空间内给定 A、B、C，三个点不共线。",
+    "claim": "\\exists!\\,\\alpha:\\ A,B,C\\in\\alpha",
+    "steps": [
+      {
+        "title": "辨认条件",
+        "reason": "先连接 A、B，再确认 C 不在直线 AB 上。只有三个不同点还不够，关键条件是它们不共线。",
+        "math": "C\\notin AB"
+      },
+      {
+        "title": "读出存在性与唯一性",
+        "reason": "基本事实把两件事作为起点：有一个平面同时经过这三点，而且任何同时经过这三点的平面都与它重合。图中的四边形只表示平面的一部分。",
+        "math": "A,B,C\\in\\alpha\\cap\\beta\\Rightarrow\\alpha=\\beta"
+      },
+      {
+        "title": "推出直线与线外一点确定平面",
+        "reason": "在给定直线 l 上取不同的 A、B，在线外取 C。前三点确定平面；再由同一直线两点在面内则直线在面内，得到 l 整条在该面内。任何符合要求的平面都经过这三点，故唯一。",
+        "math": "A,B\\in l,\\ C\\notin l\\Rightarrow\\exists!\\,\\alpha:\\ l\\subset\\alpha,\\ C\\in\\alpha"
+      }
+    ],
+    "model": "plane"
+  },
+  {
+    "scene": "C-27",
+    "title": "基本事实：直线上两点在面内",
+    "kind": "公理",
+    "condition": "直线 l 上两个不同的点 A、B 都属于同一个平面 α。",
+    "claim": "A,B\\in l\\cap\\alpha,\\quad A\\ne B\\ \\Longrightarrow\\ l\\subset\\alpha",
+    "steps": [
+      {
+        "title": "核对对象",
+        "reason": "必须检验的是同一直线、同一平面和两个不同点。只找到一个公共点时，一根直线仍可以穿过平面。",
+        "math": "A,B\\in\\alpha,\\quad A,B\\in l,\\quad A\\ne B"
+      },
+      {
+        "title": "使用基本事实",
+        "reason": "满足前一步条件后，整条直线都落在 α 中。此处直接引用基本事实；它是空间几何中建立后续证明的前提。",
+        "math": "\\forall P\\in l,\\ P\\in\\alpha"
+      },
+      {
+        "title": "推出相交直线确定平面",
+        "reason": "若 l、m 相交于 O 且不重合，在两线上各取一个异于 O 的点 A、B。三点不共线，确定唯一平面。每条线均已有两点在该面内，故平面同时包含两直线。",
+        "math": "l=OA,\\quad m=OB,\\quad l,m\\subset\\alpha"
+      }
+    ]
+  },
+  {
+    "scene": "C-27",
+    "title": "基本事实：相交平面的交线",
+    "kind": "公理",
+    "condition": "两个不同平面 α、β 有一个公共点 P。",
+    "claim": "\\alpha\\cap\\beta=l,\\qquad P\\in l",
+    "steps": [
+      {
+        "title": "辨认两个平面",
+        "reason": "两个平面必须不同；若重合，整面都是公共部分。P 同时属于两面，排除了两面平行的情况。",
+        "math": "\\alpha\\ne\\beta,\\quad P\\in\\alpha\\cap\\beta"
+      },
+      {
+        "title": "写出基本事实",
+        "reason": "有公共点的两个不同平面有且只有一条过这一点的公共直线。所有公共点都在这条交线上。",
+        "math": "\\exists!\\,l:\\ \\alpha\\cap\\beta=l"
+      },
+      {
+        "title": "应用到三个公共点",
+        "reason": "若另找到公共点 Q、R，则它们也在 l 上。因此证明空间三点共线的一种方法，是先证明它们都是这两个不同平面的公共点。",
+        "math": "P,Q,R\\in\\alpha\\cap\\beta\\Rightarrow P,Q,R\\in l"
+      }
+    ]
+  },
+  {
+    "scene": "C-27",
+    "title": "直线垂直于平面的判定",
+    "kind": "定理",
+    "condition": "直线 l 垂直于平面 α 中两条相交直线；使用空间向量基底与数量积。",
+    "claim": "l\\perp\\alpha",
+    "steps": [
+      {
+        "title": "从相交性得到两个方向",
+        "reason": "取两条面内直线的非零方向向量 u、v。两线相交且不同，方向不共线，故 u、v 可作为平面方向的基底。",
+        "math": "w=su+tv\\quad(w\\text{ 为面内任意方向})"
+      },
+      {
+        "title": "把垂直转为数量积",
+        "reason": "取 l 的非零方向向量 n。已知的两条垂直关系即两个数量积都等于零。",
+        "math": "n\\cdot u=n\\cdot v=0"
+      },
+      {
+        "title": "推广到面内所有方向",
+        "reason": "由数量积的分配律，n 与任意面内方向 w 的数量积都等于零。因此 l 的方向垂直于整个平面。",
+        "math": "n\\cdot w=s(n\\cdot u)+t(n\\cdot v)=0"
+      }
+    ]
+  },
+  {
+    "scene": "C-27",
+    "title": "基本事实：平行的传递性",
+    "kind": "公理",
+    "condition": "在空间中，三条互不重合的直线 a、b、c 满足 a∥b、b∥c。",
+    "claim": "a\\parallel b,\\quad b\\parallel c\\ \\Longrightarrow\\ a\\parallel c",
+    "steps": [
+      {
+        "title": "核对公共参照",
+        "reason": "先确认两组平行关系中的 b 是同一条直线。各组平行都包含共面且不相交的条件。",
+        "math": "a\\parallel b,\\quad c\\parallel b"
+      },
+      {
+        "title": "使用平行公理",
+        "reason": "依据空间平行的基本事实，两条不同的直线若同时平行于第三条直线，则它们彼此平行。因此即使原来未给出 a、c 共面，也可以得到它们共面且不相交。",
+        "math": "a\\parallel c"
+      },
+      {
+        "title": "在长方体中应用",
+        "reason": "设 ABCD 和 A′B′C′D′ 是长方体的下、上底。由底面的对边得 AB∥CD，由侧面的对边得 CD∥C′D′。两次判断共用 CD，可推出跨面的两条棱平行。",
+        "math": "AB\\parallel CD,\\quad CD\\parallel C'D'\\ \\Rightarrow\\ AB\\parallel C'D'"
+      }
+    ]
+  },
+  {
+    "scene": "C-27",
+    "title": "直线与平面平行的判定",
+    "kind": "定理",
+    "condition": "直线 l 在平面 α 外，直线 m 在 α 内且 l∥m。线面平行指没有公共点。",
+    "claim": "l\\parallel m,\\quad m\\subset\\alpha,\\quad l\\not\\subset\\alpha\\ \\Rightarrow\\ l\\parallel\\alpha",
+    "steps": [
+      {
+        "title": "引入辅助平面",
+        "reason": "由两条平行直线确定一个平面 β，l 与 m 均在 β 内。由于 l 不在 α 内，两平面不同。",
+        "math": "l,m\\subset\\beta,\\qquad\\alpha\\ne\\beta"
+      },
+      {
+        "title": "找出交线",
+        "reason": "m 上所有点都是两面的公共点。依据相交平面的基本事实，两平面的交线唯一，所以它就是 m。",
+        "math": "\\alpha\\cap\\beta=m"
+      },
+      {
+        "title": "反证没有交点",
+        "reason": "若 l 有一点 P 在 α 中，由于 l 在 β 内，P 也在 β。于是 P 必在交线 m 上，造成 l 与 m 相交，与已知平行矛盾。",
+        "math": "P\\in l\\cap\\alpha\\Rightarrow P\\in l\\cap m=\\varnothing"
+      }
+    ],
+    "model": "lineplane"
+  },
+  {
+    "scene": "C-28",
+    "title": "异面直线所成角的向量公式",
+    "kind": "公式",
+    "condition": "两异面直线的非零方向向量分别为 u、v，取两直线所成的锐角或直角 θ。",
+    "claim": "\\cos\\theta=\\frac{|u\\cdot v|}{|u|\\,|v|}",
+    "steps": [
+      {
+        "title": "将异面方向移到同一点",
+        "reason": "过同一点 O 分别作平行于原两直线的直线。平移保持各自的方向，两条相交直线的较小夹角就是待求角。",
+        "math": "l'\\parallel l,\\quad m'\\parallel m"
+      },
+      {
+        "title": "求有向向量的夹角",
+        "reason": "在平移后的两线上放置 u、v。数量积定义给出向量夹角 φ 的余弦。",
+        "math": "\\cos\\varphi=\\frac{u\\cdot v}{|u|\\,|v|}"
+      },
+      {
+        "title": "消去任意选向的影响",
+        "reason": "把一个方向向量反向会把 φ 换成其补角。两直线取较小角，因此在余弦上取绝对值，垂直时得到零。",
+        "math": "\\theta=\\min(\\varphi,\\pi-\\varphi),\\quad\\cos\\theta=|\\cos\\varphi|"
+      }
+    ]
+  },
+  {
+    "scene": "C-29",
+    "title": "由垂直截面求二面角",
+    "kind": "定理",
+    "condition": "两个半平面共棱 l，规定取它们朝向各自内部的平面角 θ，0≤θ≤π。",
+    "claim": "\\theta=\\angle AOB",
+    "steps": [
+      {
+        "title": "取垂直于棱的截面",
+        "reason": "在棱 l 上取点 O，过 O 作垂直于 l 的平面 γ。它与两个半平面各交于一条从 O 出发的射线。",
+        "math": "O\\in l,\\quad\\gamma\\perp l"
+      },
+      {
+        "title": "核对两条射线的方向",
+        "reason": "在两射线上分别取 A、B。因两线位于 γ 内且过 O，都垂直于棱；因点分别取在指定的半平面内，射线指向不会误选到外侧。",
+        "math": "OA\\perp l,\\quad OB\\perp l"
+      },
+      {
+        "title": "说明换截点不改角度",
+        "reason": "沿棱将截面平移到另一点，平移保持两个半平面，各射线移到同方向的平行射线，所以夹角不变。此夹角就是二面角的平面角，可以保留钝角。",
+        "math": "\\cos\\theta=\\frac{\\overrightarrow{OA}\\cdot\\overrightarrow{OB}}{OA\\cdot OB}"
+      }
+    ],
+    "model": "dihedral"
+  },
+  {
+    "scene": "C-30",
+    "title": "立方体顶角截面的面积",
+    "kind": "公式",
+    "condition": "立方体取一顶点为原点，三条相邻棱为正坐标轴，棱长 a，0<h≤a，截平面 x+y+z=h。",
+    "claim": "S_{\\triangle ABC}=\\frac{\\sqrt3}{2}h^2",
+    "steps": [
+      {
+        "title": "求三个截点",
+        "reason": "在每条坐标轴上令另两个坐标为零。由于 h≤a，三个解都落在立方体的棱上。",
+        "math": "A=(h,0,0),\\ B=(0,h,0),\\ C=(0,0,h)"
+      },
+      {
+        "title": "确定截面边界",
+        "reason": "立方体中 x、y、z 非负。在截平面上，它们各自不超过 h，因此其余三个上界不另切出新顶点。三个坐标面与截平面的交线段正是三角形的三边。",
+        "math": "x/h+y/h+z/h=1,\\quad x,y,z\\ge0"
+      },
+      {
+        "title": "利用三边相等求面积",
+        "reason": "空间距离公式给出任意一边均为 √2 h，截面是等边三角形。由高平分底边得高为边长的 √3/2，代入面积公式。",
+        "math": "L=\\sqrt2 h,\\quad S=\\tfrac12 L\\cdot\\tfrac{\\sqrt3}2L=\\tfrac{\\sqrt3}2h^2"
+      }
+    ],
+    "model": "section"
+  },
+  {
+    "scene": "C-31",
+    "title": "圆柱侧面积的展开推导",
+    "kind": "公式",
+    "condition": "直圆柱底面半径 r>0，高 h>0，仅求侧面面积。",
+    "claim": "S_{\\rm side}=2\\pi r h",
+    "steps": [
+      {
+        "title": "沿母线剪开",
+        "reason": "选一条连接上下底面的母线作为切口。直圆柱的每条母线都与底面垂直，长度相同。",
+        "math": "L_{\\rm generator}=h"
+      },
+      {
+        "title": "把侧面展平",
+        "reason": "沿切口展开而不拉伸，所有母线变成等长平行线段；两个底圆的边界各展开为一条长为周长的线段。得到的矩形两边为 h 和 2πr。",
+        "math": "L_{\\rm base}=2\\pi r"
+      },
+      {
+        "title": "利用展开前后面积相等",
+        "reason": "矩形面积是长乘宽，故得到侧面积。若题目问封闭圆柱总表面积，还需另加两个底圆。",
+        "math": "S_{\\rm side}=2\\pi rh,\\quad S_{\\rm total}=2\\pi rh+2\\pi r^2"
+      }
+    ]
+  },
+  {
+    "scene": "C-32",
+    "title": "正投影长度公式",
+    "kind": "公式",
+    "condition": "线段 AB 长为 L，与投影平面所成角为 θ，0≤θ≤π/2。",
+    "claim": "|A'B'|=L\\cos\\theta",
+    "steps": [
+      {
+        "title": "构造正投影",
+        "reason": "把 A、B 沿平面法向投到平面，分别得 A′、B′。把投影线段平移到过 A 的平行平面，终点记作 H，则 AH=A′B′。",
+        "math": "AH=A'B'"
+      },
+      {
+        "title": "辨认直角三角形",
+        "reason": "BH 平行于投影方向，因此垂直于 AH。在线段既不垂直也不平行于平面时，AB 与 AH 的夹角正是线面角。",
+        "math": "\\angle BAH=\\theta,\\quad AB=L"
+      },
+      {
+        "title": "写出余弦并检查端点",
+        "reason": "在直角三角形中，邻边是 AH，斜边是 AB。平行时投影保持原长，垂直时两投影点重合，也符合公式。",
+        "math": "A'B'=L\\cos\\theta,\\quad L\\cos 0=L,\\quad L\\cos(\\pi/2)=0"
+      }
+    ]
+  }
+]
